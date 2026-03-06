@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AutoLux Автосалон</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>🚗 AutoLux Автосалон</h1>
+<p>Продаж автомобілів • Тест-драйв • Сервіс</p>
+</header>
+
+<nav>
+<a href="#config">Конфігуратор</a>
+<a href="#testdrive">Тест-драйв</a>
+<a href="#service">Сервіс</a>
+</nav>
+
+<section id="config">
+
+<h2>🚗 Конфігуратор автомобіля</h2>
+
+<label>Модель</label>
+<select id="model">
+<option value="20000">Sedan</option>
+<option value="30000">SUV</option>
+<option value="50000">Sport</option>
+</select>
+
+<label>Колір</label>
+<select id="color">
+<option value="0">Білий</option>
+<option value="500">Чорний</option>
+<option value="700">Червоний</option>
+</select>
+
+<label>Двигун</label>
+<select id="engine">
+<option value="0">Бензин</option>
+<option value="2000">Гібрид</option>
+<option value="4000">Електро</option>
+</select>
+
+<br><br>
+
+<button onclick="calculate()">Розрахувати ціну</button>
+
+<p class="result" id="price"></p>
+
+</section>
+
+<section id="testdrive">
+
+<h2>🧪 Запис на тест-драйв</h2>
+
+<form onsubmit="testDrive(event)">
+
+<input type="text" placeholder="Ваше ім'я" required>
+
+<input type="tel" placeholder="Телефон" required>
+
+<select>
+<option>Sedan</option>
+<option>SUV</option>
+<option>Sport</option>
+</select>
+
+<input type="date" required>
+
+<br><br>
+
+<button type="submit">Записатись</button>
+
+</form>
+
+<p id="testMessage"></p>
+
+</section>
+
+<section id="service">
+
+<h2>🔧 Сервісне обслуговування</h2>
+
+<p>Наш сервіс пропонує:</p>
+
+<ul>
+<li>Технічне обслуговування</li>
+<li>Комп'ютерну діагностику</li>
+<li>Заміна масла</li>
+<li>Ремонт двигуна</li>
+<li>Шиномонтаж</li>
+</ul>
+
+<form onsubmit="serviceForm(event)">
+
+<input type="text" placeholder="Ваше ім'я" required>
+
+<input type="tel" placeholder="Телефон" required>
+
+<select>
+<option>ТО</option>
+<option>Діагностика</option>
+<option>Ремонт</option>
+</select>
+
+<br><br>
+
+<button type="submit">Записатись</button>
+
+</form>
+
+<p id="serviceMessage"></p>
+
+</section>
+
+<footer>
+
+<p>© 2026 AutoLux</p>
+
+</footer>
+
+<script>
+
+function calculate(){
+
+let model=document.getElementById("model").value;
+let color=document.getElementById("color").value;
+let engine=document.getElementById("engine").value;
+
+let price=parseInt(model)+parseInt(color)+parseInt(engine);
+
+document.getElementById("price").innerHTML="Ціна: $"+price;
+
+}
+
+function testDrive(e){
+
+e.preventDefault();
+
+document.getElementById("testMessage").innerHTML="✅ Ви записались на тест-драйв!";
+
+}
+
+function serviceForm(e){
+
+e.preventDefault();
+
+document.getElementById("serviceMessage").innerHTML="✅ Запис на сервіс прийнято!";
+
+}
+
+</script>
+
+</body>
+</html>
